@@ -1,0 +1,20 @@
+// 🔗 1. DATASOURCE - Koneksi Database (WAJIB)
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")  // ← Ambil dari .env Anda
+}
+
+// 🛠 2. GENERATOR - Buat Prisma Client (WAJIB)
+generator client {
+  provider = "prisma-client-js"  // ← Gunakan "-js" untuk Node.js
+}
+
+// 📦 3. MODEL - Sudah Anda miliki ✅
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  status    String   @default("unread")
+  createdAt DateTime @default(now())
+}
